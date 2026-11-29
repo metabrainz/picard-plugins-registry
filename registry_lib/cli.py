@@ -385,7 +385,14 @@ def cmd_plugin_set_keys(args: argparse.Namespace) -> None:
     keys = None if args.clear else list(args.key or [])
     plugin = set_signing_keys(registry, args.plugin_id, keys)
     registry.save()
-    count = len(plugin.get("signing_keys", []))
+    keys = plugin.get("signing_keys", [])
+    count = len(keys)
+    if any(key.lower().startswith("openpgp:") for key in keys):
+        print(
+            colors.yellow(
+                "Warning: Picard verifies SSH signatures only. OpenPGP keys are stored but not used for verification."
+            )
+        )
     if count:
         print(colors.green(f"Set {count} signing key(s) for {plugin['name']} ({plugin['id']})"))
     else:

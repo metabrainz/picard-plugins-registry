@@ -399,3 +399,22 @@ def test_cli_plugin_edit_no_require_signature(mock_registry, mock_set_require):
 
     args, _ = mock_set_require.call_args
     assert args[2] is False
+
+
+@patch(
+    "sys.argv",
+    ["registry", "plugin", "set-keys", "my-plugin", "--key", "openpgp:4AC0A7FE37970823F5F4ABDDD859F01B646C07A7"],
+)
+@patch("registry_lib.cli.set_signing_keys")
+@patch("registry_lib.cli.Registry")
+def test_cli_plugin_set_keys_warns_about_openpgp(mock_registry, mock_set_keys, capsys):
+    """OpenPGP keys are stored, but the user is told Picard does not verify them."""
+    mock_set_keys.return_value = {
+        "id": "my-plugin",
+        "name": "My Plugin",
+        "signing_keys": ["openpgp:4AC0A7FE37970823F5F4ABDDD859F01B646C07A7"],
+    }
+
+    main()
+
+    assert "SSH signatures only" in capsys.readouterr().out

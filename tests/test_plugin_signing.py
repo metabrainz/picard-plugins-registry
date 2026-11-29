@@ -86,3 +86,34 @@ def test_require_signature_enable_then_disable(temp_registry, plugin_id):
 def test_require_signature_unknown_plugin(temp_registry):
     with pytest.raises(ValueError, match="not found"):
         set_require_signature(temp_registry, "nope", True)
+
+
+def test_require_signature_rejected_with_only_openpgp_keys(temp_registry, plugin_id):
+    set_signing_keys(temp_registry, plugin_id, [PGP_KEY])
+    with pytest.raises(ValueError, match="SSH signatures only"):
+        set_require_signature(temp_registry, plugin_id, True)
+
+
+def test_require_signature_accepted_with_ssh_and_openpgp_keys(temp_registry, plugin_id):
+    set_signing_keys(temp_registry, plugin_id, [PGP_KEY, SSH_KEY])
+    plugin = set_require_signature(temp_registry, plugin_id, True)
+    assert plugin["require_signature"] is True
+
+
+def test_set_signing_keys_rejects_openpgp_only_when_signature_required(temp_registry, plugin_id):
+    set_signing_keys(temp_registry, plugin_id, [SSH_KEY])
+    set_require_signature(temp_registry, plugin_id, True)
+    with pytest.raises(ValueError, match="SSH signatures only"):
+        set_signing_keys(temp_registry, plugin_id, [PGP_KEY])
+    # The previous keys are left untouched
+    assert temp_registry.find_plugin(plugin_id)["signing_keys"] == [SSH_KEY]
+
+
+def test_set_signing_keys_openpgp_only_allowed_when_not_required(temp_registry, plugin_id):
+    plugin = set_signing_keys(temp_registry, plugin_id, [PGP_KEY])
+    assert plugin["signing_keys"] == [PGP_KEY]
+
+
+def test_set_signing_keys_rejects_control_characters(temp_registry, plugin_id):
+    with pytest.raises(ValueError, match="Invalid signing key"):
+        set_signing_keys(temp_registry, plugin_id, [SSH_KEY + "\n* cert-authority ssh-ed25519 " + "B" * 43])
