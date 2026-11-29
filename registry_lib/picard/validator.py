@@ -25,6 +25,7 @@ requiring the full Picard codebase.
 
 from collections import Counter
 from collections.abc import Callable
+from enum import Enum
 import math
 import re
 import uuid
@@ -40,6 +41,28 @@ except ImportError:
 
 # Required MANIFEST.toml fields
 REQUIRED_MANIFEST_FIELDS = ['uuid', 'name', 'description', 'api']
+
+
+# Interfaces (frontends) a plugin can declare support for in MANIFEST.toml.
+# A plugin that does not declare any is assumed to work in the Qt GUI only.
+class Interface(str, Enum):
+    """An interface (frontend) Picard runs as, and a plugin can support.
+
+    Members are strings: they compare equal to their MANIFEST.toml identifier.
+    """
+
+    QT_GUI = 'qt-gui'
+    HEADLESS = 'headless'
+
+    def __str__(self):
+        return self.value
+
+
+INTERFACES = list(Interface)
+DEFAULT_INTERFACES = [Interface.QT_GUI]
+# The plugin API version introducing the interfaces: an older Picard ignores them, and
+# loads every plugin in its GUI
+INTERFACES_API_VERSION = '3.1'
 
 # String length constraints for MANIFEST.toml fields
 MAX_NAME_LENGTH = 100
@@ -241,6 +264,94 @@ def generate_uuid() -> str:
             return result
 
 
+# Prefix marking an OpenPGP signing key entry, followed by a key fingerprint.
+OPENPGP_KEY_PREFIX = 'openpgp:'
+
+# OpenPGP v4/v5 fingerprints are 40 or 64 hex characters. Allow either case on
+# input; comparison is done case-insensitively elsewhere.
+_OPENPGP_FINGERPRINT_PATTERN = re.compile(r'^[0-9a-fA-F]{40}$|^[0-9a-fA-F]{64}$')
+
+# An SSH signing key looks like '<type> <base64-body>[ <comment>]'. We only
+# sanity-check the shape here: a key-type token followed by a plausible base64
+# body. We intentionally do NOT maintain a fixed list of accepted key types or
+# cryptographically decode the body — that would reject legitimate or future
+# key types and merely duplicate what the verifier (e.g. ssh-keygen) does. New
+# keys are reviewed when added to the registry (typically via pull request);
+# this validator only guards against junk and gives the reader a safe shape to
+# hand to a verifier.
+_SSH_KEY_TYPE_PATTERN = re.compile(r'^[A-Za-z0-9.-]+(@[A-Za-z0-9.-]+)?$')
+_SSH_KEY_BODY_PATTERN = re.compile(r'^[A-Za-z0-9+/]{32,}={0,2}$')
+
+
+def validate_signing_key(key: str) -> str | None:
+    """Validate the shape of a single signing key string.
+
+    A signing key is a type-tagged string identifying a key trusted to sign a
+    plugin's commits or tags. Two forms are accepted:
+
+    - SSH public key, in OpenSSH ``authorized_keys`` form:
+      ``<type> <base64-body>[ <comment>]`` (e.g. ``ssh-ed25519 AAAA... name``).
+    - OpenPGP key, as ``openpgp:<fingerprint>`` where the fingerprint is 40 or
+      64 hex characters.
+
+    This is a lightweight sanity check, not cryptographic validation: the
+    signature verifier is the authority on whether a key is actually valid.
+
+    Args:
+        key: Signing key string to validate.
+
+    Returns:
+        An error message string if the key is malformed, otherwise ``None``.
+    """
+    if not isinstance(key, str):
+        return "Signing key must be a string"
+    stripped = key.strip()
+    if not stripped:
+        return "Signing key must not be empty"
+    if any(ord(char) < 32 or ord(char) == 127 for char in stripped):
+        return "Signing key must be a single line without control characters"
+
+    if stripped.lower().startswith(OPENPGP_KEY_PREFIX):
+        fingerprint = stripped[len(OPENPGP_KEY_PREFIX) :].strip()
+        if not _OPENPGP_FINGERPRINT_PATTERN.match(fingerprint):
+            return (
+                f"OpenPGP signing key must be '{OPENPGP_KEY_PREFIX}<fingerprint>' "
+                "with a 40 or 64 character hex fingerprint"
+            )
+        return None
+
+    parts = stripped.split()
+    if len(parts) < 2 or not _SSH_KEY_TYPE_PATTERN.match(parts[0]) or not _SSH_KEY_BODY_PATTERN.match(parts[1]):
+        return (
+            "Signing key must be an SSH public key ('<type> <base64-body>') "
+            f"or an OpenPGP key ('{OPENPGP_KEY_PREFIX}<fingerprint>')"
+        )
+    return None
+
+
+def validate_signing_keys(keys) -> list[str]:
+    """Validate a list of signing keys.
+
+    Args:
+        keys: Value of the ``signing_keys`` field (expected to be a list of
+            strings).
+
+    Returns:
+        list: Validation errors (empty if valid or if ``keys`` is falsy).
+    """
+    errors: list[str] = []
+    if not keys:
+        return errors
+    if not isinstance(keys, list):
+        errors.append("Field 'signing_keys' must be an array")
+        return errors
+    for key in keys:
+        error = validate_signing_key(key)
+        if error:
+            errors.append(error)
+    return errors
+
+
 def validate_manifest_dict(manifest_data):
     """Validate manifest dictionary (no Version dependency).
 
@@ -302,6 +413,12 @@ def validate_manifest_dict(manifest_data):
     _validate_array_field(manifest_data, 'maintainers', errors, 'maintainer')
     _validate_array_field(manifest_data, 'categories', errors, 'category')
 
+    def check_interface(item, errs):
+        if not isinstance(item, str) or not item.strip():
+            errs.append(f"Invalid interface: {item}")
+
+    _validate_array_field(manifest_data, 'interfaces', errors, 'interface', check_items=check_interface)
+
     # Empty i18n sections
     for section in ['name_i18n', 'description_i18n', 'long_description_i18n']:
         if section in manifest_data:
@@ -326,3 +443,67 @@ def validate_manifest_dict(manifest_data):
                     _validate_markdown(text, f'long_description_i18n.{locale}', errors)
 
     return errors
+
+
+def _api_version_key(version):
+    """Return (major, minor) of an API version string, None if it is not one."""
+    match = re.match(r'^(\d+)\.(\d+)$', version.strip()) if isinstance(version, str) else None
+    return (int(match.group(1)), int(match.group(2))) if match else None
+
+
+def check_manifest_warnings(manifest_data):
+    """Check manifest dictionary for problems that do not make it invalid.
+
+    Malformed values are not reported here, `validate_manifest_dict` reports
+    them as errors.
+
+    Args:
+        manifest_data: Parsed TOML data as dict
+
+    Returns:
+        list: Warnings (empty if there is nothing to report)
+    """
+    warnings = []
+
+    if 'interfaces' not in manifest_data:
+        warnings.append(
+            "Field 'interfaces' is missing, the plugin is assumed to support only "
+            f"{', '.join(DEFAULT_INTERFACES)}. Declare the supported interfaces explicitly "
+            f"(known interfaces: {', '.join(INTERFACES)})"
+        )
+        return warnings
+
+    interfaces = manifest_data['interfaces']
+    if isinstance(interfaces, list):
+        seen = set()
+        for interface in interfaces:
+            if not isinstance(interface, str):
+                continue
+            if interface in seen:
+                warnings.append(f"Duplicate interface '{interface}' in 'interfaces'")
+            elif interface not in INTERFACES:
+                warnings.append(
+                    f"Unknown interface '{interface}' in 'interfaces' (known interfaces: {', '.join(INTERFACES)})"
+                )
+            seen.add(interface)
+
+        # A Picard not supporting the interfaces ignores them: it would load the plugin in its
+        # GUI, if it supports one of the declared API versions. Only for a valid declaration,
+        # a malformed one is an error.
+        api = manifest_data.get('api')
+        declared = interfaces and all(isinstance(i, str) for i in interfaces)
+        if declared and Interface.QT_GUI not in interfaces and isinstance(api, list):
+            minimum = _api_version_key(INTERFACES_API_VERSION)
+            older = []
+            for version in api:
+                key = _api_version_key(version)
+                if key is not None and key < minimum:
+                    older.append(repr(version))
+            if older:
+                warnings.append(
+                    f"A plugin not supporting '{Interface.QT_GUI}' should only declare API versions from "
+                    f"{INTERFACES_API_VERSION} (here: {', '.join(older)}): an older Picard ignores 'interfaces' "
+                    "and would load it in its GUI"
+                )
+
+    return warnings

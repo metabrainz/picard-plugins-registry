@@ -148,6 +148,29 @@ registry plugin edit plugin-id --versioning-scheme ""
 registry plugin edit plugin-id --trust trusted --categories metadata
 ```
 
+### Set Signing Keys
+
+Picard can verify that a plugin's commits or tags are signed by a key listed
+in the registry. See `docs/PLUGINSV3/SIGNATURES.md` in the Picard repository.
+
+```bash
+# Set the trusted keys (repeat --key for several maintainers); replaces existing keys
+registry plugin set-keys plugin-id \
+    --key 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... maintainer@example' \
+    --key 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... other-maintainer@example'
+
+# Refuse installs and updates that are not signed by one of the keys
+registry plugin edit plugin-id --require-signature
+
+# Back to warn-only, or remove the keys (this also removes the requirement)
+registry plugin edit plugin-id --no-require-signature
+registry plugin set-keys plugin-id --clear
+```
+
+Only SSH signatures are verified by Picard. `openpgp:<fingerprint>` keys are
+accepted but not used, so `--require-signature` is refused for a plugin whose
+keys are all OpenPGP ones.
+
 ### Add URL Redirect
 
 When a plugin moves to a new repository URL, add a redirect so users with the old URL can still get updates:
