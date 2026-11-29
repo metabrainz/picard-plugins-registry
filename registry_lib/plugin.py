@@ -1,11 +1,14 @@
 """Plugin operations."""
 
 import re
+import sys
 from typing import Any
 import warnings
 
+from registry_lib import colors
 from registry_lib.manifest import (
     fetch_manifest,
+    get_manifest_warnings,
     validate_manifest,
 )
 from registry_lib.picard.constants import REGISTRY_TRUST_LEVELS
@@ -62,6 +65,12 @@ def _sync_optional_fields(plugin: dict[str, Any], manifest: dict[str, Any], fiel
             del plugin[field]
 
 
+def _report_manifest_warnings(git_url: str, manifest: dict[str, Any]) -> None:
+    """Print the non-fatal problems of a manifest to stderr."""
+    for message in get_manifest_warnings(manifest):
+        print(f"{colors.yellow(colors.bold('Warning:'))} {colors.cyan(git_url)}: {message}", file=sys.stderr)
+
+
 def add_plugin(
     registry: Registry,
     git_url: str,
@@ -99,6 +108,7 @@ def add_plugin(
     # Fetch and validate manifest from first ref (default ref)
     manifest = fetch_manifest(git_url, refs_list[0]["name"])
     validate_manifest(manifest)
+    _report_manifest_warnings(git_url, manifest)
 
     # Derive plugin ID
     plugin_id = derive_plugin_id(git_url)
@@ -227,6 +237,7 @@ def _apply_manifest_update(plugin: dict[str, Any], ref: str | None = None) -> bo
     # Fetch and validate manifest
     manifest = fetch_manifest(plugin["git_url"], ref)
     validate_manifest(manifest)
+    _report_manifest_warnings(plugin["git_url"], manifest)
 
     # Check UUID hasn't changed
     if manifest["uuid"] != plugin["uuid"]:

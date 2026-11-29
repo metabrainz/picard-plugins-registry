@@ -15,6 +15,7 @@ from registry_lib.manifest import (
     _fetch_file_pygit2,
     fetch_file_via_clone,
     fetch_manifest,
+    get_manifest_warnings,
     raw_url,
     validate_manifest,
 )
@@ -252,3 +253,44 @@ def test_validate_manifest_invalid():
     }
     with pytest.raises(ValueError, match="Manifest validation failed"):
         validate_manifest(manifest)
+
+
+def _manifest(**extra):
+    return {
+        "uuid": "6de6a3bf-a524-42b6-83cb-a36b2ec2e246",
+        "name": "Test Plugin",
+        "description": "A test plugin",
+        "api": ["3.0"],
+        **extra,
+    }
+
+
+def test_validate_manifest_interfaces_valid():
+    validate_manifest(_manifest(api=["3.0", "3.1"], interfaces=["qt-gui", "headless"]))
+
+
+def test_validate_manifest_interfaces_invalid():
+    with pytest.raises(ValueError, match="Manifest validation failed"):
+        validate_manifest(_manifest(interfaces="qt-gui"))
+
+
+def test_get_manifest_warnings_none():
+    assert get_manifest_warnings(_manifest(api=["3.0", "3.1"], interfaces=["qt-gui", "headless"])) == []
+
+
+def test_get_manifest_warnings_missing_interfaces():
+    warnings = get_manifest_warnings(_manifest())
+    assert len(warnings) == 1
+    assert "'interfaces' is missing" in warnings[0]
+
+
+def test_get_manifest_warnings_unknown_interface():
+    warnings = get_manifest_warnings(_manifest(interfaces=["qt-gui", "web"]))
+    assert len(warnings) == 1
+    assert "Unknown interface 'web'" in warnings[0]
+
+
+def test_get_manifest_warnings_headless_only_with_old_api():
+    warnings = get_manifest_warnings(_manifest(interfaces=["headless"]))
+    assert len(warnings) == 1
+    assert "'3.0'" in warnings[0]

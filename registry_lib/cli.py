@@ -11,6 +11,7 @@ from registry_lib import colors
 from registry_lib.blacklist import add_blacklist
 from registry_lib.manifest import (
     fetch_manifest,
+    get_manifest_warnings,
     validate_manifest,
 )
 from registry_lib.picard.constants import REGISTRY_TRUST_LEVELS
@@ -374,6 +375,8 @@ def cmd_plugin_validate_manifest(args: argparse.Namespace) -> None:
     manifest = fetch_manifest(args.source, args.ref, allow_local=True)
     validate_manifest(manifest)
     print(colors.green(f"✓ MANIFEST.toml valid: {manifest['name']} ({manifest['uuid']})"))
+    for message in get_manifest_warnings(manifest):
+        print(f"{colors.yellow(colors.bold('Warning:'))} {message}")
 
 
 def cmd_plugin_add(args: argparse.Namespace) -> None:

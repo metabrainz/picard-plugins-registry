@@ -26,7 +26,10 @@ from typing import (
     cast,
 )
 
-from registry_lib.picard.validator import validate_manifest_dict
+from registry_lib.picard.validator import (
+    check_manifest_warnings,
+    validate_manifest_dict,
+)
 
 
 class GitOperationError(Exception):
@@ -220,3 +223,15 @@ def validate_manifest(manifest: dict[str, Any]) -> None:
     errors = validate_manifest_dict(manifest)
     if errors:
         raise ValueError(f"Manifest validation failed: {', '.join(errors)}")
+
+
+def get_manifest_warnings(manifest: dict[str, Any]) -> list[str]:
+    """Return the non-fatal problems of a MANIFEST.toml (e.g. undeclared or unknown interfaces).
+
+    Args:
+        manifest: Parsed MANIFEST.toml dict
+
+    Returns:
+        list[str]: Warning messages, empty if there is none
+    """
+    return list(check_manifest_warnings(manifest))
