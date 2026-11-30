@@ -126,6 +126,10 @@ registry plugin validate /path/to/plugin
 registry plugin validate /path/to/MANIFEST.toml
 ```
 
+Non-fatal problems are reported as warnings, for example a missing or unknown `interfaces`
+value, or a plugin without `qt-gui` that declares API 3.0. `registry plugin add`, `registry plugin update` and
+`registry plugin update-all` show them too.
+
 ### Edit a Plugin
 
 ```bash

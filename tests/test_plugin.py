@@ -273,6 +273,25 @@ def test_update_plugin(mock_fetch, temp_registry):
 
 
 @patch("registry_lib.plugin.fetch_manifest")
+def test_update_plugin_warns_about_interfaces(mock_fetch, temp_registry, capsys):
+    """Test updating warns about manifest problems, without failing."""
+    manifest = {
+        "uuid": "6de6a3bf-a524-42b6-83cb-a36b2ec2e246",
+        "name": "Test Plugin",
+        "version": "1.0.0",
+        "description": "A test plugin",
+        "api": ["3.0"],
+        "interfaces": ["qt-gui", "web"],
+    }
+    mock_fetch.return_value = manifest
+    add_plugin(temp_registry, "https://github.com/user/test-plugin", "community")
+    assert "Unknown interface 'web'" in capsys.readouterr().err
+    update_plugin(temp_registry, "test-plugin")
+    err = capsys.readouterr().err
+    assert "Warning: https://github.com/user/test-plugin: Unknown interface 'web'" in err
+
+
+@patch("registry_lib.plugin.fetch_manifest")
 def test_update_plugin_custom_ref(mock_fetch, temp_registry):
     """Test updating plugin metadata."""
     # Add plugin first

@@ -16,6 +16,9 @@ Your plugin must:
 - Have a valid **`MANIFEST.toml`** in the repository root (see the [specification](https://github.com/metabrainz/picard/blob/main/docs/PLUGINSV3/MANIFEST.md))
 - Follow the [Picard plugin guidelines](https://github.com/metabrainz/picard/tree/master/docs/PLUGINSV3)
 
+Your `MANIFEST.toml` should also declare the `interfaces` the plugin supports (`["qt-gui"]`, `["headless"]` or both).
+Without it the plugin is assumed to support the Qt GUI only, and the registry tool prints a warning.
+
 ---
 
 ## Considerations
