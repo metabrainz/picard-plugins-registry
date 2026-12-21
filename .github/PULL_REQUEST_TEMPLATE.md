@@ -24,7 +24,7 @@ This is a…
   * [x] New plugin
     * Plugin name: <!-- Your plugin's name -->
     * Plugin repository: <!-- link to your plugin's repository -->
-    * [ ] I have reviewed the considerations in [PLUGIN_SUBMISSION.md](https://github.com/metabrainz/picard-plugins-registry/blob/main/PLUGIN_SUBMISSION.md)
+    * [ ] I have read the [Plugin Submission Guide](https://github.com/metabrainz/picard-plugins-registry/blob/main/PLUGIN_SUBMISSION.md), including the Considerations section
   * [ ] Plugin update
   * [ ] Registry development or maintenance
   * [ ] Other
