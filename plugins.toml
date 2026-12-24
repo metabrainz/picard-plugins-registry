@@ -32,7 +32,7 @@ authors = [
   "Bob Swift",
 ]
 added_at = "2025-12-01T11:16:37Z"
-updated_at = "2026-10-11T18:45:40Z"
+updated_at = "2026-12-24T23:19:29Z"
 versioning_scheme = "semver"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/additional_artists_details/user_guide.html"
 license = "GPL-2.0-or-later"
@@ -48,11 +48,13 @@ report_bugs_to = "https://github.com/rdswift/picard-plugin-additional-artists-de
 de = "Weitere Details zu den Künstlern"
 fr = "Informations supplémentaires sur les artistes"
 zh_CN = "附加艺术家详细信息"
+sr = "Додатни детаљи о уметницима"
 
 [plugins.description_i18n]
 de = "Dieses Plugin stellt spezielle Album- und Titelvariablen mit Künstlerinformationen zur Verwendung in Tagging- und Benennungsskripten bereit."
 fr = "Ce plugin fournit des variables spécifiques aux albums et aux morceaux, ainsi que des informations sur les artistes, destinées à être utilisées dans les scripts de balisage et de nommage."
 zh_CN = "此插件提供具有艺术家详细信息的专用专辑和音轨变量，用于标签和命名脚本。"
+sr = "Овај додатак обезбеђује специјализоване променљиве албума и нумере са детаљима о уметнику, намењене за употребу у скриптама за означавање и именовање."
 
 [plugins.long_description_i18n]
 de = """
@@ -62,8 +64,15 @@ Verarbeitung verlangsamt. Dies macht sich besonders dann bemerkbar, wenn es viel
 beispielsweise bei einer Veröffentlichung von [Various Artists]. Es gibt eine Option zum Deaktivieren der Track-Interpretenverarbeitung,
 wodurch die Verarbeitungsgeschwindigkeit erheblich gesteigert werden kann, wenn Sie nur an den Details zum Albuminterpreten interessiert sind.
 """
-fr = "Ce plugin fournit des variables spécialisées pour les albums et les pistes, ainsi que des informations sur les artistes, destinées à être utilisées dans les scripts de balisage et de nommage. Notez que cela génère des appels supplémentaires à l'API MusicBrainz pour obtenir les informations sur les artistes et la région, ce qui ralentit le traitement. Ce ralentissement sera particulièrement perceptible lorsqu'il y a de nombreux artistes différents pour les albums ou les pistes, comme c'est le cas sur un album [Various Artists]. Une option permet de désactiver le traitement des artistes de pistes, ce qui peut augmenter considérablement la vitesse de traitement si vous ne vous intéressez qu'aux informations sur l'artiste de l'album."
+fr = """
+Ce plugin fournit des variables spécialisées pour les albums et les pistes, ainsi que des informations sur les artistes, destinées à être utilisées dans les scripts de balisage et de nommage. Notez que cela génère des appels supplémentaires à l'API MusicBrainz pour obtenir les informations sur les artistes et la région, ce qui ralentit le traitement. Ce ralentissement sera particulièrement perceptible lorsqu'il y a de nombreux artistes différents pour les albums ou les pistes, comme c'est le cas sur un album [Various Artists]. Une option permet de désactiver le traitement des artistes de pistes, ce qui peut augmenter considérablement la vitesse de traitement si vous ne vous intéressez qu'aux informations sur l'artiste de l'album.
+
+*Traduit à l'aide de DeepL*"""
 zh_CN = "此插件提供具有艺术家详细信息的专用专辑和音轨变量，用于标签和命名脚本。请注意，这会为艺术家和地区信息创建额外的 MusicBrainz API 调用，并会减慢处理速度。当有大量不同的专辑或音轨艺术家时，例如在 [Various Artists] 发行品上，这种情况会特别明显。有一个选项可以禁用音轨艺术家处理，如果您只对专辑艺术家详细信息感兴趣，这可以显著提高处理速度。"
+sr = """
+Овај додатак обезбеђује специјализоване променљиве албума и нумере са детаљима о уметнику, намењене за употребу у скриптама за означавање и именовање. Имајте на уму да ово креира додатне MusicBrainz API позиве за информације о уметнику и области, па ће се зато успорити обрада. Ове ће се посебно јасно примећивати када постоји много различитих уметника албума или нумере, као што је случај на [Разни уметници] издању. Постоји опција за искључивање обраде уметника нумере, што може значајно да убрза обраду у случају када вас интересују само детаљи о уметнику албума.
+
+*Превео Иван Пешић*"""
 
 [[plugins]]
 id = "additional-artists-variables"
@@ -79,7 +88,7 @@ authors = [
   "Bob Swift",
 ]
 added_at = "2025-12-01T17:55:54Z"
-updated_at = "2026-10-11T18:45:40Z"
+updated_at = "2026-12-24T23:52:33Z"
 versioning_scheme = "semver"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/additional_artists_variables/user_guide.html"
 license = "GPL-2.0-or-later"
@@ -91,11 +100,13 @@ report_bugs_to = "https://github.com/rdswift/picard-plugin-additional-artists-va
 de = "Zusätzliche Künstlervariablen"
 fr = "Variables supplémentaires relatives aux artistes"
 zh_CN = "附加艺术家变量"
+sr = "Додатне променљиве уметника"
 
 [plugins.description_i18n]
 de = "Dieses Plugin stellt spezielle Album- und Titelvariablen für die Verwendung in Benennungsskripten bereit."
 fr = "Ce plugin fournit des variables spécifiques aux albums et aux pistes, destinées à être utilisées dans les scripts de nommage."
 zh_CN = "此插件为文件命名脚本提供专门的专辑和音轨变量。"
+sr = "Овај додатак обезбеђује специјализоване променљиве албума и нумере предвиђене за употребу у скриптама за именовање."
 
 [plugins.long_description_i18n]
 de = """
@@ -104,8 +115,15 @@ dem Plugin „Album Artist Extension“, erweitert jedoch die Funktionalität um
 direkter Ersatz für das Plugin „Album Artist Extension“ verwendet werden kann, da die Variablen mit unterschiedlichen Namen
 bereitgestellt werden.  Bei einem Wechsel zu diesem Plugin müssen daher Änderungen an bestehenden Skripten vorgenommen werden.
 """
-fr = "Ce plugin fournit des variables spécifiques aux albums et aux pistes, destinées à être utilisées dans les scripts de nommage."
+fr = """
+Ce plugin fournit des variables spécifiques aux albums et aux pistes, destinées à être utilisées dans les scripts de nommage.
+
+*Traduit à l'aide de DeepL*"""
 zh_CN = "此插件为文件命名脚本提供专门的专辑和音轨变量。"
+sr = """
+Овај додатак обезбеђује специјализоване променљиве албума и нумере предвиђене за употребу у скриптама за именовање.
+
+*Превео Иван Пешић*"""
 
 [[plugins]]
 id = "combine-performer-tags"
@@ -121,7 +139,7 @@ authors = [
   "Bob Swift",
 ]
 added_at = "2025-12-03T18:05:22Z"
-updated_at = "2026-10-11T18:45:40Z"
+updated_at = "2026-12-24T23:52:34Z"
 versioning_scheme = "semver"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/combine_performer_tags/user_guide.html"
 license = "GPL-2.0-or-later"
@@ -135,19 +153,28 @@ report_bugs_to = "https://github.com/rdswift/picard-plugin-combine-performer-tag
 de = "Performer-Tags kombinieren"
 fr = "Combiner les balises d'artiste"
 zh_CN = "合并表演者标签"
+sr = "Комбинуј ознаке извођача"
 
 [plugins.description_i18n]
 de = "Dieses Plugin fasst alle Performer-Tags in einer Mehrwertvariablen `%_performers%` zusammen."
 fr = "Ce plugin regroupe toutes les balises d'interprète dans une variable à valeurs multiples `%_performers%`."
 zh_CN = "此插件将所有表演者标签合并到一个多值变量 `%_performers%` 中。"
+sr = "Овај додатак комбинује све ознаке извођача у променљиву вишеструке вредности `%_performers%`."
 
 [plugins.long_description_i18n]
 de = """
 Dieses Plugin fasst alle Performer-Tags in einer Mehrwertvariablen `%_performers%` zusammen.
 Das Format der resultierenden variablen Elemente kann auf der Seite mit den Optionseinstellungen angepasst werden.
 """
-fr = "Ce plugin regroupe toutes les balises d'interprète dans une variable à valeurs multiples `%_performers%`. Le format des éléments de la variable obtenue peut être personnalisé dans la page des paramètres."
+fr = """
+Ce plugin regroupe toutes les balises d'interprète dans une variable à valeurs multiples `%_performers%`. Le format des éléments de la variable obtenue peut être personnalisé dans la page des paramètres.
+
+*Traduit à l'aide de DeepL*"""
 zh_CN = "此插件将所有表演者标签合并到一个多值变量 `%_performers%` 中。 结果变量的项格式可以在选项设置页面中自定义。"
+sr = """
+Овај додатак комбинује све ознаке извођача у променљиву вишеструке вредности `%_performers%`. Формат добијене променљиве може да се прилагоди на страници опција подешавања.
+
+*Превео Иван Пешић*"""
 
 [[plugins]]
 id = "create-plugin"
@@ -261,10 +288,11 @@ categories = [
 ]
 trust_level = "trusted"
 authors = [
-  "Bob Swift, Philipp Wolfer",
+  "Bob Swift",
+  "Philipp Wolfer",
 ]
 added_at = "2025-12-17T22:36:05Z"
-updated_at = "2026-10-11T18:45:44Z"
+updated_at = "2026-12-24T23:52:35Z"
 versioning_scheme = "semver"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/format_performer_tags/user_guide.html"
 license = "GPL-2.0-or-later"
@@ -277,14 +305,23 @@ report_bugs_to = "https://github.com/rdswift/picard-plugin-format-performer-tags
 [plugins.description_i18n]
 fr = "Ce plugin offre des options relatives au formatage des balises d'interprète."
 zh_CN = "此插件提供有关表演者标签格式的选项。"
+sr = "Овај додатак обезбеђује опције у вези са форматирањем ознака извођача."
 
 [plugins.long_description_i18n]
-fr = "Ce plugin propose des options relatives au formatage des balises d'interprète. Le format des balises générées peut être personnalisé à l'aide des paramètres disponibles dans la page d'options."
+fr = """
+Ce plugin propose des options relatives au formatage des balises d'interprète. Le format des balises générées peut être personnalisé à l'aide des paramètres disponibles dans la page d'options.
+
+*Traduit à l'aide de DeepL*"""
 zh_CN = "此插件提供有关表演者标签格式的选项。 结果的标签格式可以通过选项页面的设置进行自定义。"
+sr = """
+Овај додатак обезбеђује опције у вези са форматирањем ознака извођача. Формат  добијених ознака може да се прилагоди на страници опција подешавања.
+
+*Превео Иван Пешић*"""
 
 [plugins.name_i18n]
 fr = "Format des balises Performer"
 zh_CN = "格式化表演者标签"
+sr = "Формат ознака извођача"
 
 [[plugins]]
 id = "generate-playlist"
@@ -300,7 +337,7 @@ authors = [
   "Bob Swift",
 ]
 added_at = "2026-10-08T20:16:47Z"
-updated_at = "2026-10-08T20:16:47Z"
+updated_at = "2026-12-24T23:52:36Z"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/generate_playlist/user_guide.html"
 license = "GPL-2.0-or-later"
 license_url = "https://www.gnu.org/licenses/gpl-2.0.html"
@@ -318,7 +355,9 @@ fr = "Ce plugin permet à l'utilisateur de créer une liste de lecture à partir
 fr = """
 Ce plugin permet à l'utilisateur de générer une liste de lecture à partir d'albums sélectionnés dans Picard. Le résultat est enregistré dans un fichier `*.m3u8` contenant du texte encodé en UTF-8. Des chemins d'accès relatifs sont utilisés lorsque les fichiers audio se trouvent dans le même répertoire que la liste de lecture ; dans le cas contraire, ce sont des chemins d'accès absolus (complets) qui sont utilisés.
 
-Ce plugin est basé sur le plugin « Generate M3U playlist » de Picard v2, créé par Francis Chin, Sambhav Kothari et Chris Hylen, et a été adapté pour fonctionner avec Picard v3 par Bob Swift."""
+Ce plugin est basé sur le plugin « Generate M3U playlist » de Picard v2, créé par Francis Chin, Sambhav Kothari et Chris Hylen, et a été adapté pour fonctionner avec Picard v3 par Bob Swift.
+
+*Traduit à l'aide de DeepL*"""
 
 [plugins.name_i18n]
 fr = "Créer une liste de lecture"
@@ -340,7 +379,7 @@ authors = [
   "Bob Swift",
 ]
 added_at = "2025-12-18T05:28:10Z"
-updated_at = "2026-10-11T18:45:44Z"
+updated_at = "2026-12-24T23:52:36Z"
 versioning_scheme = "semver"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/genre_mapper/user_guide.html"
 license = "GPL-2.0"
@@ -356,14 +395,23 @@ report_bugs_to = "https://github.com/rdswift/picard-plugin-genre-mapper/issues"
 [plugins.description_i18n]
 fr = "Ce plugin permet d'uniformiser les genres dans la balise « genre » en faisant correspondre les genres détectés à un genre standard défini dans l'option de configuration du mappage de remplacement des genres."
 zh_CN = "该插件提供的能力是在 \"genre\" 标签中标准化流派，通过将找到的流派与流派替换映射配置选项中定义的标准流派进行匹配。"
+sr = "Овај додатак пружа могућност за стандардизацију жанрова у „genre“ ознаци упаривањем пронађених жанрова са стандардним жанром који је дефинисан у конфигурационој опцији мапирања замене жанра."
 
 [plugins.long_description_i18n]
-fr = "Ce plugin permet d'uniformiser les genres dans la balise « genre » en faisant correspondre les genres détectés à un genre standard défini dans l'option de configuration « genre replacement mapping ». Une fois installé, une page de paramètres sera ajoutée aux options de Picard, où le plugin sera configuré."
+fr = """
+Ce plugin permet d'uniformiser les genres dans la balise « genre » en faisant correspondre les genres détectés à un genre standard défini dans l'option de configuration « genre replacement mapping ». Une fois installé, une page de paramètres sera ajoutée aux options de Picard, où le plugin sera configuré.
+
+*Traduit à l'aide de DeepL*"""
 zh_CN = "该插件提供的能力是在 \"genre\" 标签中标准化流派，通过将找到的流派与流派替换映射配置选项中定义的标准流派进行匹配。安装后，Picard 的选项中会添加一个设置页面，该页面用于配置插件。"
+sr = """
+Овај додатак пружа могућност за стандардизацију жанрова у „genre“ ознаци упаривањем пронађених жанрова са стандардним жанром који је дефинисан у конфигурационој опцији мапирања замене жанра. Када се инсталира, у Picard опцијама ће се појавити страница са подешавањима у којој се додатак конфигурише.
+
+*Превео Иван Пешић*"""
 
 [plugins.name_i18n]
 fr = "Classificateur de genres"
 zh_CN = "流派映射器"
+sr = "Мапер жанрова"
 
 [[plugins]]
 id = "haikuattrs"
@@ -449,7 +497,7 @@ authors = [
   "Bob Swift",
 ]
 added_at = "2026-01-03T00:35:27Z"
-updated_at = "2026-10-11T18:45:46Z"
+updated_at = "2026-12-24T23:52:37Z"
 versioning_scheme = "semver"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/keep_only_tags/user_guide.html"
 license = "GPL-2.0-or-later"
@@ -478,6 +526,7 @@ report_bugs_to = "https://github.com/rdswift/picard-plugin-keep-only-tags/issues
 [plugins.description_i18n]
 fr = "Ce plugin permet à l'utilisateur de choisir les balises que Picard doit ajouter aux fichiers de sortie."
 zh_CN = "此插件允许用户确定 Picard 写入输出文件的哪些标签。"
+sr = "Овај додатак омогућава кориснику да одреди ознаке које ће Picard уписивати у излазне фајлове."
 
 [plugins.long_description_i18n]
 fr = """
@@ -489,7 +538,9 @@ Les balises que vous souhaitez conserver sont saisies dans une page des paramèt
 
 Si une balise de la liste se termine par un astérisque (`*`), toutes les balises commençant par cette balise seront conservées. Par exemple, si votre liste contient « `performer:*` », toutes les balises commençant par « `performer:` » seront conservées, telles que « `performer:instrument` » et « `performer:vocals` ».
 
-Toutes les balises supprimées resteront disponibles en tant que variables, avec « `_ko_` » ajouté au début du nom de la balise. Par exemple, si vous choisissez de ne pas conserver la balise « `musicbrainz_trackid` », celle-ci restera disponible pour les scripts sous la forme « `%_ko_musicbrainz_trackid%` »."""
+Toutes les balises supprimées resteront disponibles en tant que variables, avec « `_ko_` » ajouté au début du nom de la balise. Par exemple, si vous choisissez de ne pas conserver la balise « `musicbrainz_trackid` », celle-ci restera disponible pour les scripts sous la forme « `%_ko_musicbrainz_trackid%` ».
+
+*Traduit à l'aide de DeepL*"""
 zh_CN = """
 **请谨慎使用，因为不在用户 \"keep\" 列表中的任何标签都不会写入输出文件。** 像往常一样，建议您首先在文件的小子集的 **副本** 上测试您的设置，以确保结果符合预期。
 
@@ -500,10 +551,23 @@ zh_CN = """
 如果列表中的标签以星号 (`*`) 结尾，则它将保留以该标签开头的任何标签。例如，如果您的列表包含 \"`performer:*`\"，则所有以 \"`performer:`\" 开头的标签都将被保留，例如 \"`performer:instrument`\" 和 \"`performer:vocals`\"。
 
 所有被删除的标签仍然可用，但标签名前会加上 \"`_ko_`\" 作为变量。例如，如果您选择不保留 \"`musicbrainz_trackid`\" 标签，它仍然可用于脚本作为 \"`%_ko_musicbrainz_trackid%`\"。"""
+sr = """
+**Користите опрезно, јер се ниједна ознака која није на корисничкој „задржи“ листи неће уписивати у излазне фајлове.** Као и увек, препоручује се да ваша подешавања најпре тестирате на **копији** малог подскупа фајлова и тако обезбедите да су резултати онакви какве очекујете.
+
+Овај додатак кориснику пружа другачији приступ за одређивање ознака које Picard уписује у излазне фајлове. Ако корисник само жели да задржи мали подскуп ознака које пружа MusicBrainz, онда може да наведе само ознаке које жели да задржи, и не мора да напише дугачку скрипту означавања која уклања све ознаке које му нису потребне.
+
+Ознаке које желите да задржите се уносе на страници у подешавањима опција, при чему је свака ознака на посебној линији. Празне линије ће се игнорисати. Ставке не праве разлику у величини слова.
+
+Ако се ознака у листи завршава звездицом (`*`), онда ће задржати све ознаке које почињу тако. На пример, ако ваша листа садржи „`performer:*`“, онда ће се задржати све ознаке које почињу на „`performer:`“, као што су „`performer:instrument`“ и „`performer:vocals`“.
+
+Све ознаке које се уклањају ће и даље бити доступне као променљиве са „`_ko_`“ постављеним на почетак имена ознаке. На пример, ако изаберете да задржите ознаку „`musicbrainz_trackid`“, она ће и даље бити доступна у скриптама као „`%_ko_musicbrainz_trackid%`“.
+
+*Превео Иван Пешић*"""
 
 [plugins.name_i18n]
 fr = "Conserver uniquement les balises"
 zh_CN = "仅保留标签"
+sr = "Задржи само ознаке"
 
 [[plugins]]
 id = "key-wheel-converter"
@@ -588,7 +652,7 @@ authors = [
   "Bob Swift",
 ]
 added_at = "2025-12-31T21:51:46Z"
-updated_at = "2026-10-11T18:45:47Z"
+updated_at = "2026-12-24T23:52:38Z"
 versioning_scheme = "semver"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/language_name/user_guide.html"
 license = "GPL-2.0-or-later"
@@ -610,6 +674,7 @@ nl = "Deze plug-in biedt een nieuwe scriptfunctie, `$language_name()` waarmee je
 de = "Das Plugin stelle eine neue Skript-Funktion `$language_name()` bereit, um den dreistelligen Sprachcode durch den vollständigen Namen der Sprache zu ersetzen."
 fr = "Ce plugin fournit une nouvelle fonction de script `$language_name()` qui permet de remplacer le code de langue à trois caractères par le nom complet de la langue."
 zh_CN = "此插件提供了一个新的脚本函数 `$language_name()`，用于将三字符语言代码替换为语言的全名。"
+sr = "Овај додатак обезбеђује нову скрипт функцију `$language_name()` која замењује трословни кôд језика са пуним именом."
 
 [plugins.long_description_i18n]
 nl = """
@@ -623,19 +688,32 @@ Cette fonction s'utilise sous la forme `$language_name(code)`, où `code` corres
 
 Par exemple, `$language_name(%language%)` renverra « **English** » si le code de langue est « **eng** », ou « **Gwich´in** » si le code de langue est « **gwi** », ou encore « **Klingon / tlhIngan-Hol** » si le code est « **tlh** ». (Oui, le klingon est effectivement reconnu officiellement dans la liste des langues ISO 639-3.)
 
-Si un code inconnu est saisi, la fonction renverra « **unknown** ». Si aucun code n'est saisi, « **missing** » sera renvoyé."""
+Si un code inconnu est saisi, la fonction renverra « **unknown** ». Si aucun code n'est saisi, « **missing** » sera renvoyé.
+
+*Traduit à l'aide de DeepL*"""
 zh_CN = """
 该函数用作 `$language_name(code)`，其中 `code` 是三字符语言代码。它通常用于扩展 `%language%` 和 `%_releaselanguage%` 标签。
 
 例如，如果语言代码是 '**eng**'，`$language_name(%language%)` 将返回 '**English**'；如果语言代码是 '**gwi**'，将返回 '**Gwich´in**'；甚至如果代码是 '**tlh**'，将返回 '**Klingon / tlhIngan-Hol**'。（是的，克lingon 实际上在 ISO 639-3 语言列表中是官方承认的。）
 
 如果输入了未知代码，函数将返回 '**unknown**'。如果没有输入代码，将返回 '**missing**'。"""
+sr = """
+Функција се користи као `$language_name(кôд)`, при чему је `кôд` трословни кôд језика. Обично би се употребила за развијање ознака `%language%` и `%_releaselanguage%`.
+
+На пример, `$language_name(%language%)` ће вратити ’**енглески**’ ако је кôд језика ’**eng**’, или '**гвичин**' ако је кôд језика ’**gwi**’, или чак ’**клингонски / тлхинган-хол**’ ако је кôд ’**tlh**’. (Тако је, клингонски је заиста званично препознат на ISO 639-3 листи језика.)
+
+Ако се унесе непознати кôд, функција ће да врати ’**непознат**’. Ако не унесе никакав кôд, вратиће се ’**недостаје**’.
+
+*Превео Иван Пешић*
+
+*Превео Иван Пешић*"""
 
 [plugins.name_i18n]
 nl = "Naam van de taal"
 de = "Name der Sprache"
 fr = "Nom de la langue"
 zh_CN = "语言名称"
+sr = "Име језика"
 
 [[plugins]]
 id = "loadasnat"
@@ -903,7 +981,7 @@ authors = [
   "Bob Swift",
 ]
 added_at = "2025-12-20T19:18:28Z"
-updated_at = "2026-10-11T18:45:51Z"
+updated_at = "2026-12-24T23:52:39Z"
 versioning_scheme = "semver"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/performer_tag_replace/user_guide.html"
 license = "GPL-2.0 or later"
@@ -916,14 +994,23 @@ report_bugs_to = "https://github.com/rdswift/picard-plugin-performer-tag-replace
 [plugins.description_i18n]
 fr = "Ce plugin permet de remplacer du texte dans les balises d'interprète."
 zh_CN = "此插件提供替换表演者标签中文字的能力。"
+sr = "Овај додатак пружа могућност замене текста у ознакама извођача."
 
 [plugins.long_description_i18n]
-fr = "Ce plugin permet de remplacer du texte dans les balises d'interprète. Les paires « texte d'origine/texte de remplacement » utilisées peuvent être personnalisées dans la page des paramètres."
+fr = """
+Ce plugin permet de remplacer du texte dans les balises d'interprète. Les paires « texte d'origine/texte de remplacement » utilisées peuvent être personnalisées dans la page des paramètres.
+
+*Traduit à l'aide de DeepL*"""
 zh_CN = "此插件提供替换表演者标签中文字的能力。原始/替换对可以在选项设置页面中自定义。"
+sr = """
+Овај додатак пружа могућност замене текста у ознакама извођача. Коришћени парови оригинал/замена могу да се прилагоде на страници опција подешавања .
+
+*Превео Иван Пешић*"""
 
 [plugins.name_i18n]
 fr = "Remplacer la balise « Performer »"
 zh_CN = "表演者标签替换"
+sr = "Замени ознаку извођача"
 
 [[plugins]]
 id = "persistent-variables"
@@ -941,7 +1028,7 @@ authors = [
   "Bob Swift",
 ]
 added_at = "2025-12-04T04:10:55Z"
-updated_at = "2026-10-11T18:45:52Z"
+updated_at = "2026-12-24T23:52:40Z"
 versioning_scheme = "semver"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/persistent_variables/user_guide.html"
 license = "GPL-2.0-or-later"
@@ -962,11 +1049,13 @@ report_bugs_to = "https://github.com/rdswift/picard-plugin-persistent-variables/
 de = "Persistente Variablen"
 fr = "Variables persistantes"
 zh_CN = "持久变量"
+sr = "Трајне променљиве"
 
 [plugins.description_i18n]
 de = "Dieses Plugin bietet die Möglichkeit, Skriptvariablen zu speichern und abzurufen, die über Titel und Alben hinweg bestehen bleiben."
 fr = "Ce plugin permet de stocker et de récupérer des variables de script qui sont conservées d'une piste à l'autre et d'un album à l'autre."
 zh_CN = "此插件提供存储和检索脚本变量的能力，这些变量可以在音轨和专辑之间持久化。"
+sr = "Овај додатак нуди могућност чувања и враћања скрипт променљивих које трају по нумерама и албумима."
 
 [plugins.long_description_i18n]
 de = """
@@ -985,13 +1074,23 @@ Ce plugin permet de stocker et de récupérer des variables de script qui persis
 
 Deux types de variables persistantes sont gérés : les variables d'album et les variables de session. Les variables d'album persistent sur toutes les pistes d'un album. Les informations de chaque album sont stockées séparément et sont réinitialisées lorsque l'album est actualisé. Les informations sont effacées lorsqu'un album est supprimé. Les variables de session persistent sur tous les albums et toutes les pistes, et sont effacées lorsque Picard est arrêté ou redémarré.
 
-Ce plugin ajoute huit nouvelles fonctions de script pour permettre la gestion des variables de script persistantes."""
+Ce plugin ajoute huit nouvelles fonctions de script pour permettre la gestion des variables de script persistantes.
+
+*Traduit à l'aide de DeepL*"""
 zh_CN = """
 此插件提供存储和检索脚本变量的能力，这些变量可以在音轨和专辑之间持久化。这允许类似查找并存储专辑上所有音轨的最早录音日期这样的操作。
 
 维护有两种类型的持久变量 - 专辑变量和会话变量。专辑变量在专辑上的所有音轨之间持久化。每个专辑的信息是分开存储的，当专辑刷新时会重置。当专辑被移除时信息会被清除。会话变量在所有专辑和音轨之间持久化，并在 Picard 关闭或重新启动时被清除。
 
 此插件添加了八个新的脚本函数来管理持久化的脚本变量。"""
+sr = """
+Овај додатак нуди могућност чувања и враћања скрипт променљивих које трају по нумерама и албумима. То омогућава ствари као што су проналажење и чување најранијег датума снимања међу свим нумерама на албуму.
+
+Одржавају се два типа трајних променљивих - променљиве албума и променљиве сесије. Променљиве албума трају у свим нумерама албума. Информације о сваком албуму се чувају посебно, и ресетују се када се албум освежи. Информације се бришу када се албум уклони. Променљиве сесије трају по свим албумима и нумерама, и бришу се тек када се Picard затвори или поново покрене.
+
+Овај додатак додаје осам нових скриптинг функција које омогућавају управљање трајним скрипт променљивама.
+
+*Превео Иван Пешић*"""
 
 [[plugins]]
 id = "release-type-in-title"
@@ -1007,7 +1106,7 @@ authors = [
   "Bob Swift",
 ]
 added_at = "2026-10-13T22:51:48Z"
-updated_at = "2026-10-13T22:51:48Z"
+updated_at = "2026-12-24T23:52:40Z"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/release_type_in_title/user_guide.html"
 license = "GPL-2.0-or-later"
 license_url = "https://www.gnu.org/licenses/gpl-2.0.html"
@@ -1029,7 +1128,9 @@ Ce plugin insère automatiquement les informations relatives au type de publicat
 
 Le plugin vérifie le titre existant de la version afin de déterminer si le type de version y figure déjà. Si ce n'est pas le cas et que le type de version fait partie de ceux sélectionnés pour être inclus, celui-ci est ajouté au titre de la version.
 
-Les types de version à inclure et le texte à ajouter sont définis par l'utilisateur dans les paramètres d'options du plugin."""
+Les types de version à inclure et le texte à ajouter sont définis par l'utilisateur dans les paramètres d'options du plugin.
+
+*Traduit à l'aide de DeepL*"""
 
 [plugins.name_i18n]
 fr = "Indiquer le type de publication dans le titre"
@@ -1049,7 +1150,7 @@ authors = [
   "Bob Swift",
 ]
 added_at = "2026-10-09T21:13:48Z"
-updated_at = "2026-10-09T21:13:48Z"
+updated_at = "2026-12-24T23:52:41Z"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/remove_matched_albums/user_guide.html"
 license = "GPL-2.0-or-later"
 license_url = "https://www.gnu.org/licenses/gpl-2.0.html"
@@ -1067,7 +1168,9 @@ fr = "Ce plugin permet à l'utilisateur de supprimer du volet des albums les alb
 fr = """
 Ce plugin permet à l'utilisateur de supprimer du volet « Albums » les albums dont la correspondance est parfaite et qui ont été enregistrés. Il propose une action dans la section « Outils du plugin » du menu principal de Picard.
 
-Ce plugin s'inspire du plugin « Remove Perfect Albums » pour Picard v2, créé par ichneumon et hrglgrmpf, et a été adapté pour Picard v3 par Bob Swift."""
+Ce plugin s'inspire du plugin « Remove Perfect Albums » pour Picard v2, créé par ichneumon et hrglgrmpf, et a été adapté pour Picard v3 par Bob Swift.
+
+*Traduit à l'aide de DeepL*"""
 
 [plugins.name_i18n]
 fr = "Supprimer les albums correspondants"
@@ -1203,7 +1306,7 @@ authors = [
   "Bob Swift",
 ]
 added_at = "2025-12-23T00:22:33Z"
-updated_at = "2026-10-11T18:45:53Z"
+updated_at = "2026-12-24T23:52:41Z"
 versioning_scheme = "semver"
 homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/search_engine_lookup/user_guide.html"
 license = "GPL-2.0"
@@ -1219,20 +1322,30 @@ report_bugs_to = "https://github.com/rdswift/picard-plugin-search-engine-lookup/
 [plugins.description_i18n]
 fr = "Ajoute une option accessible par un clic droit sur un groupe permettant de rechercher des informations sur un album à l'aide d'un moteur de recherche dans une fenêtre de navigateur."
 zh_CN = "在聚类上添加右键选项，使用浏览器窗口中的搜索引擎查找专辑信息。"
+sr = "Додаје опцију у мени десног клика на скупину која претражује информације о албуму користећи механизам за претрагу у прозору интернет претраживача."
 
 [plugins.long_description_i18n]
 fr = """
 Ce plugin ajoute une option accessible par un clic droit sur un groupe, permettant de rechercher ce groupe à l'aide d'un moteur de recherche dans une fenêtre de navigateur. Il propose également une option accessible par un clic droit sur les albums et les morceaux dans le volet « Album » situé à droite, permettant de rechercher sur un moteur de recherche la pochette associée à l'album ou au morceau sélectionné.
 
-Lorsque vous cliquez avec le bouton droit sur le groupe, l'album ou le morceau, l'option de recherche se trouve dans la section « Plugins » de la liste contextuelle."""
+Lorsque vous cliquez avec le bouton droit sur le groupe, l'album ou le morceau, l'option de recherche se trouve dans la section « Plugins » de la liste contextuelle.
+
+*Traduit à l'aide de DeepL*"""
 zh_CN = """
 此插件在聚类上添加右键选项，提供使用浏览器窗口中的搜索引擎查找聚类的功能。它 还为右侧专辑窗格中的专辑和音轨项提供右键选项，允许查找与选定专辑或音轨相关的封面图。
 
 当你右键点击聚类、专辑或音轨时，查找选项在上下文列表的 \"插件\" 部分找到。"""
+sr = """
+Овај додатак додаје опцију у мени десног клика на скупину која пружа могућност претраге скупине употребом  механизма за претрагу у прозору интернет претраживача. Такође додаје и опцију у мени десног клика на албум и ставке нумера у Албум панелу са десне стране, чиме се омогућава претрага омота придружених изабраном албуму или нумери механизмом за претрагу.
+
+Када извршите десни клик на скупину, албум или нумеру, опција претраге се налази у одељку „Додаци“ контекстног менија.
+
+*Превео Иван Пешић*"""
 
 [plugins.name_i18n]
 fr = "Recherche sur les moteurs de recherche"
 zh_CN = "搜索引擎查询"
+sr = "Претрага механизмом за претрагу"
 
 [[plugins]]
 id = "theaudiodb"
