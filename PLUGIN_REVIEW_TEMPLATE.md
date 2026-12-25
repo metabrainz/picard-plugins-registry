@@ -1,9 +1,9 @@
-Thank you for your contribution. Following a review and discussion of the plugin, the Picard Development Team has currently decided to decline including the plugin in the official Picard Plugin Registry. The considerations leading to this decision include:
+Thank you for your contribution. Following a review and discussion of the plugin, the Picard Development Team has currently decided to decline including the plugin in the official Picard Plugin Registry. The [considerations](https://github.com/metabrainz/picard-plugins-registry/blob/main/PLUGIN_SUBMISSION.md#considerations) leading to this decision include:
 
 [ ] Plugin author / maintainer status:
-- Does the plugin author and/or maintainer have a presense in the MusicBrainz Community?
+- Does the plugin author and/or maintainer have a presence in the MusicBrainz Community?
 - Is the author / maintainer known to the Picard Development Team?
-- Does the author / maintainer have a reputation (good or bad) regarding prior contibutions?
+- Does the author / maintainer have a reputation (good or bad) regarding prior contributions?
 
 [ ] Code quality:
 - Does the author understand the code, or is it entirely AI developed with little or no human code review?
@@ -12,7 +12,7 @@ Thank you for your contribution. Following a review and discussion of the plugin
 - Does the plugin make use of Picard internal processing functions not directly exposed through the PluginAPI, which could cause the plugin to fail if refactored or otherwise modified?
 - Does the plugin incorporate error checking, capture, logging and recovery?
 - Does the plugin provide an appropriate level of logging, such as always logging errors and exceptions, an appropriate amount of warnings and information logging, and not an excessive amount of debug logging?
-- Does the plugin have a significantly negatively impact to the performance of Picard? For example, does it make excessive calls to external (web-based) APIs (including to MusicBrainz) when retrieving an album?
+- Does the plugin have a significantly negative impact on the performance of Picard? For example, does it make excessive calls to external (web-based) APIs (including to MusicBrainz) when retrieving an album?
 
 [ ] Missing or unclear maintenance plan:
 - Is there a valid link for reporting / tracking bugs and enhancement requests?

@@ -23,28 +23,39 @@ Without it the plugin is assumed to support the Qt GUI only, and the registry to
 
 ## Considerations
 
-The plugin registry provides a list of approved plugins available to **all** Picard users through the plugin manager. The following should be considered prior to submitting a plugin for inclusion in the registry:
+The plugin registry provides a list of approved plugins available to **all** Picard users through the plugin manager. The following should be considered prior to submitting a plugin for inclusion in the registry. Plugins that do not fit the registry can still be listed on the [MusicBrainz Picard Plugins wiki page](https://wiki.musicbrainz.org/MusicBrainz_Picard/Plugins), instead of or in addition to the registry.
 
 - Plugin applicability:
    - Is this something that others would use, or is it something specific to your workflow?
-   - Has it been requested or discussed in the Community Forums?
-   - Can the functionality be acomplished through existing methods, such as tagger scripts or other plugins?
-   - Does it provide new functionally significantly different from existing plugins? If it only provides incremental changes, it might be more appropriate to submit a patch to update the existing plugin.
+   - Has it been shared or discussed in the Community Forums, and has it received some interest?
+   - Can the functionality be accomplished through existing methods, such as tagger scripts or other plugins?
+   - Does it provide new functionality significantly different from existing plugins? If it only provides incremental changes, it might be more appropriate to submit a patch to update the existing plugin.
+   - Does it work on all supported platforms?
+   - Is it stand-alone, or does it require installing other components or software? If it does, are those available on all platforms?
 
 - Plugin code quality:
-   - How much of the code has been provided by an AI agent? Has **all** AI contribution been reviewed thoroughly?
+   - How much of the code has been provided by an AI agent? Does the author understand the code, and has **all** AI contribution been reviewed thoroughly?
    - Are any new user settings stored as plugin-specific settings?
-   - Are all code paths secured such that they don't result in any unhandled exceptions?
-   - Has the plugin been tested thoroughly to ensure that it doesn't result in any unintended results? This should also include testing edge cases.
+   - Does it use Picard's public `PluginAPI` where appropriate, instead of calling internal Picard functions that could break if refactored?
+   - Are all code paths secured such that they don't result in any unhandled exceptions, with proper error capture, logging, and recovery?
+   - Are log levels sensible (errors and exceptions logged, reasonable warnings and info, and not too much debug noise)?
+   - Does it avoid slowing down Picard (for example, by making excessive calls to MusicBrainz or other external APIs when loading an album)?
+   - Has the plugin been tested thoroughly (unit, functional, or live acceptance testing), including edge cases and multiple platforms where possible?
 
 - Plugin general quality:
    - Does the plugin description (and long description) provide enough information to allow the user to understand what it does?
-   - Does it provide a home page with addition usage instructions, if appropriate?
-   - Does it provide a link to use for reporting bugs or requesting changes?
+   - Does it provide a home page with additional usage instructions, if appropriate?
+   - Does it provide a working, public link for reporting bugs or requesting changes?
    - If there is a user interface for displaying outputs, accepting inputs or managing user settings, is there provision for translation into other locales?
 
+- Security and license:
+   - Is the repository hosted on a stable, trusted platform?
+   - Are commits restricted to known maintainers, and are third-party pull requests reviewed before merging?
+   - Does the code avoid security risks such as writing to unexpected external files or exposing confidential user information?
+   - Is the plugin free to use, and are there any license restrictions (such as non-commercial-only terms)?
+
 - Plugin author credentials:
-   - Have you contributed plugins or Picard code previously? If not, the approvers may perform a more thorough review of the submitted plugin code quality.
+   - Are you active in the MusicBrainz community, known to the Picard team, or have you contributed plugins or Picard code previously? If not, the approvers may perform a more thorough review of the submitted plugin code quality.
    - Do you have a reputation with respect to prior contributions?
 
 ---
