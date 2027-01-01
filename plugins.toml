@@ -278,6 +278,31 @@ de = "fanart.tv Cover-Bilder"
 zh_CN = "fanart.tv 封面图片"
 
 [[plugins]]
+id = "fix-track-numbers"
+uuid = "89ea4c88-94e5-40ab-96f2-3b39c43ad0cd"
+name = "Fix Track Numbers"
+description = "Renumber cluster tracks by numeric title pattern or sequence, without saving files."
+git_url = "https://github.com/jnwebbr/picard-plugin-fix-track-numbers"
+categories = [
+  "metadata",
+  "ui",
+]
+trust_level = "community"
+authors = [
+  "Jonathan Bradley Whited",
+  "Webbify (Picard 3 port)",
+]
+added_at = "2027-01-01T20:13:22Z"
+updated_at = "2027-01-01T20:13:22Z"
+license = "GPL-3.0-or-later"
+license_url = "https://www.gnu.org/licenses/gpl-3.0.html"
+long_description = """
+Right-click a cluster and choose Plugins > Fix track numbers using titles or Fix track numbers using sequence.
+Titles mode compares two numbers separated by a dash, ignoring other characters, with unique titles required. Sequence mode uses the existing cluster file-list order, restarting at 1 for each cluster.
+Only tracknumber is changed on file metadata; review the proposed changes before manually saving."""
+versioning_scheme = "semver"
+
+[[plugins]]
 id = "format-performer-tags"
 uuid = "2eb74c03-a488-4ffc-814d-20661782de95"
 name = "Format Performer Tags"
